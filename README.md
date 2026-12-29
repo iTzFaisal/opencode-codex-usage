@@ -3,11 +3,12 @@
 An [OpenCode](https://opencode.ai) V2 TUI plugin that shows your Codex / ChatGPT subscription usage in the prompt footer:
 
 ```
-… 42.1K (21%)  $0.00  ctrl+x p commands  5h 37% (2h14m) wk 12% (4d3h)
+… 42.1K (21%)  ctrl+x p commands  5h 37% (2h14m) wk 12% (4d3h)
 ```
 
 - **5h**: utilization of the rolling 5-hour window, with the time until it resets.
 - **wk**: utilization of the 7-day window, with the time until it resets.
+- **No dollar amounts**: Your ChatGPT plan is a subscription, so while a matching provider is selected the session cost and the subagent `sub` cost are hidden. The rest of OpenCode's footer is unchanged. OpenCode uses the same number elsewhere, so the cost in the session sidebar and next to subagents is hidden too. The amounts return when you select another provider. Set `hideCost` to `false` to always show them, for example if you use the provider with an API key.
 - The text is muted normally, turns to the warning colour at 70% or more, and to the error colour at 90% or more.
 - It only appears when the selected model comes from an OpenAI provider using your ChatGPT subscription (`openai` by default). With any other provider it is hidden and makes no network calls.
 
@@ -43,6 +44,7 @@ To set options, use the object form:
       "options": {
         "intervalSeconds": 180,
         "showReset": true,
+        "hideCost": true,
         "providers": ["openai"]
       }
     }
@@ -70,6 +72,7 @@ Package page: <https://www.npmjs.com/package/@itzfaisal/opencode-codex-usage>
          "options": {
            "intervalSeconds": 180,
            "showReset": true,
+           "hideCost": true,
            "providers": ["openai"]
          }
        }
@@ -89,6 +92,7 @@ Remove the entry from `plugins` in `cli.json`.
 | ----------------- | ------------ | ------------------------------------------------------------- |
 | `intervalSeconds` | `180`        | How often usage is refreshed while active. The minimum is 60. |
 | `showReset`       | `true`       | Show the time until each window resets.                       |
+| `hideCost`        | `true`       | Hide OpenCode's dollar amounts while active.                  |
 | `providers`       | `["openai"]` | The provider IDs that make the footer visible.                |
 
 ## Refreshing
