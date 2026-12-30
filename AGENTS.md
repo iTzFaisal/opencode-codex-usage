@@ -32,5 +32,5 @@ OpenCode V2 (2.4.x+) **TUI plugin** that shows Codex / ChatGPT subscription usag
 
 ## Gotchas
 - Footer placement is deliberate: `append: "prompt.footer"` keeps the text at the right edge, so it doesn't shift when the built-in shell or background counts appear. The built-in `opencode.prompt.footer` draws counts, context, cost and the commands hint as one component, so you can't insert anything between them without disabling and reimplementing it. The user rejected that approach.
-- The built-in OpenCode also has a `/usage` command. This plugin keeps the same `/usage` slash shortcut as the Claude plugin for parity; the command palette entry is "Refresh Codex usage".
+- The built-in OpenCode also has a `/usage` command, so this plugin's slash command is `/codex-usage` (the sibling plugins use `/claude-usage` and `/token-pass-usage`). Don't rename it back to `/usage`; the command palette entry is "Refresh Codex usage".
 - `hideCost` wraps the host's shared `context.data.session.cost()` so it returns 0 while `isActive()`; the built-in footer then omits both dollar amounts. Don't replace the `prompt.footer` slot to hide them: that also removes the spinner, interrupt hint, counts, shortcut hints and other plugins' items. The claude, codex and token-pass usage plugins all wrap the same function, so cleanup must switch the wrapper off as well as unwrap it.
